@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<style>
+  body { font-family: '맑은 고딕', sans-serif; background-color: #f4f6f9; padding: 20px; }
+  .timeline { border-left: 4px solid #4CAF50; padding-left: 20px; margin-left: 20px; }
+  
+  /* 클릭할 수 있는 시대 박스 */
+  .era-box { 
+    background-color: white; border-radius: 10px; padding: 15px; margin-bottom: 20px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s;
+  }
+  .era-box:hover { background-color: #e8f5e9; transform: scale(1.02); } /* 마우스 올리면 반응 */
+
+  /* 하단에 나타날 팝업/플레이어 화면 스타일 */
+  #music-player {
+    margin-top: 30px; padding: 20px; background-color: #ffffff;
+    border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    display: none; text-align: center; /* 처음엔 숨겨둠 */
+  }
+  #composer-img { width: 150px; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+  h3 { margin: 5px 0; }
+</style>
+</head>
+<body>
+
+  <h2>🎧 음악사 타임라인 (클릭해 보세요!)</h2>
+
+  <div class="timeline">
+    <!-- 바로크 박스: 클릭하면 playMusic 함수 실행 (이미지주소, 작곡가명, 곡명, 음악파일주소) -->
+    <div class="era-box" onclick="playMusic('https://upload.wikimedia.org/wikipedia/commons/6/6a/Johann_Sebastian_Bach.jpg', '요한 제바스티안 바흐', 'G선상의 아리아', 'https://musopen.org/music/download/audio/1234.mp3')">
+      <h3>바로크 시대 (Baroque)</h3>
+      <p>🌍 세계사: 절대왕정 시대 | 🎵 대표 작곡가: 바흐</p>
+    </div>
+
+    <!-- 고전주의 박스 -->
+    <div class="era-box" onclick="playMusic('https://upload.wikimedia.org/wikipedia/commons/1/1e/Wolfgang-amadeus-mozart_1.jpg', '볼프강 아마데우스 모차르트', '아이네 클라이네 나흐트무지크', 'https://musopen.org/music/download/audio/5678.mp3')">
+      <h3>고전주의 시대 (Classical)</h3>
+      <p>🌍 세계사: 프랑스 혁명 | 🎵 대표 작곡가: 모차르트</p>
+    </div>
+  </div>
+
+  <!-- 음악 플레이어 화면 (터치하면 짜잔 나타남) -->
+  <div id="music-player">
+    <img id="composer-img" src="" alt="작곡가 얼굴">
+    <h3 id="player-title">작곡가 이름</h3>
+    <p id="player-music">재생 중인 곡명</p>
+    <!-- HTML5 자체 음악 재생기 -->
+    <audio id="audio-controls" controls autoplay></audio> 
+  </div>
+
+<script>
+  // 박스를 터치했을 때 실행되는 함수
+  function playMusic(imgUrl, composerName, musicTitle, audioUrl) {
+    // 1. 숨겨져 있던 플레이어 상자를 화면에 보여줍니다.
+    document.getElementById('music-player').style.display = 'block';
+    
+    // 2. 플레이어 안의 이미지, 이름, 곡명을 터치한 것에 맞게 바꿉니다.
+    document.getElementById('composer-img').src = imgUrl;
+    document.getElementById('player-title').innerText = composerName;
+    document.getElementById('player-music').innerText = "🎧 지금 재생 중: " + musicTitle;
+    
+    // 3. 오디오 태그에 음악 주소를 넣고 재생시킵니다.
+    let audio = document.getElementById('audio-controls');
+    audio.src = audioUrl;
+    audio.load(); // 새로운 음악 로드
+    audio.play(); // 자동 재생
+  }
+</script>
+
+</body>
+</html>
